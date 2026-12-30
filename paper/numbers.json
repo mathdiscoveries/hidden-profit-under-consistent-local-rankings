@@ -1,0 +1,37 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "strict_gap",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fence_minimum",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "minimizers": {
+      "auxiliary": false,
+      "key": "minimizers",
+      "note": "Orders attaining the least fence score",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "orders": {
+      "auxiliary": false,
+      "key": "orders",
+      "note": "Position permutations",
+      "ratio": null,
+      "raw": "720",
+      "tex": "720",
+      "word": "seven hundred twenty"
+    }
+  }
+}
