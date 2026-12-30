@@ -1,0 +1,381 @@
+{
+  "schema_version": 2,
+  "discipline": "econ-finance",
+  "sources_sha256": "26cc0792f01f5515d1c591a3bb6c2a7a2f6deaca0176002daed558be008978a5",
+  "scope": {
+    "axiom_reports": 477,
+    "specification_definitions": 30,
+    "compared_theorems": 8,
+    "supporting": 469,
+    "note": "Verify.lean has 477 distinct standalone axiom queries, covering the eight compared theorems and 469 other declarations including sanity checks and projections. The comparator separately checks 30 definition entries. The packet and domain review cover 15 authored definitions. The receipt lists 284 entries on the trusted definition surface. Helper definitions can enter through dependencies without a standalone axiom query."
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "is_main": true,
+      "informal_statement": "For every real \\(0<d<1\\), there are constants \\(W<\\infty\\) and \\(n_0\\)\nspecified below such that for **every** integer \\(n\\ge n_0\\) there is a market with a \\(\\lfloor dn\\rfloor\\)-consistent\nmodel and a size-one portfolio whose profit in **every** ranking is at least \\(1/(2W)\\).",
+      "lean_theorem": "ConsistentRankingLawsEveryFixedFractionBelowOne.hidden_profit_explicit",
+      "lean_statement_sha256": "07f291f009d4db705135ed0928c772da5cd8502e78aa75f2a08613060a3ef932",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "For every real d in (0,1), the computed W is a positive natural. For each n starting at the computed n₀, one market supports the required family at the natural floor of d·n and one unit portfolio in that market meets the bound for every ranking. The theorem also bounds GStar. The constants agree term by term with the explicit formulas, including the two strict minima and the rounding to a multiple of six.",
+      "nonvacuous_witness": "ConsistentRankingLawsEveryFixedFractionBelowOne.Sanity.hidden_profit_explicit_nonvacuous"
+    },
+    {
+      "claim_id": "C2",
+      "is_main": true,
+      "informal_statement": "Even if every group of up to 99% of the names has a probability\nmodel and all models agree on overlaps, a trader can guarantee a positive profit per unit of portfolio size. The result\nholds for any fixed fraction below one, with a profit bound independent of market size once the market is sufficiently\nlarge.",
+      "lean_theorem": "ConsistentRankingLawsEveryFixedFractionBelowOne.hidden_profit_pos",
+      "lean_statement_sha256": "2bb3b21615c2e2250112a3c3f43cf69655e0ad19b8f9b163b45335d9d9c1ca83",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The quantifiers put the positive real bound and starting size before the universal quantifier over market sizes. Taking d = 99/100 gives the example. The claim concerns existence of markets. Even a positive lower bound c on this supremum gives achievable profit above c/2. The proof invokes hidden_profit_explicit, which also supplies actual unit portfolios reaching the stated lower bound for every size in the tail.",
+      "nonvacuous_witness": "ConsistentRankingLawsEveryFixedFractionBelowOne.Sanity.hidden_profit_pos_nonvacuous"
+    },
+    {
+      "claim_id": "C3",
+      "is_main": true,
+      "informal_statement": "\\(H^*(d)\\ \\ge\\ \\liminf_{n\\to\\infty}G^*(n,\\lfloor dn\\rfloor)\\ \\ge\\ 1/(2W)>0\\)",
+      "lean_theorem": "ConsistentRankingLawsEveryFixedFractionBelowOne.limiting_envelope_pos",
+      "lean_statement_sha256": "a869fac6b3c6defb2fa2fffd968e9916a4f121309c807ba2c902a44412abe2ef",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The same explicit W gives a strictly positive reciprocal below or equal to the real liminf at infinity. The third conjunct bounds that liminf by HStar, the limsup of exactly the same floor sequence. GStar_nonneg and GStar_le_one bound the sequence for all natural indices.",
+      "nonvacuous_witness": "ConsistentRankingLawsEveryFixedFractionBelowOne.Sanity.limiting_envelope_pos_nonvacuous"
+    },
+    {
+      "claim_id": "C4",
+      "is_main": true,
+      "informal_statement": "In particular there is no fixed threshold below one above which the limiting upper envelope\nvanishes.",
+      "lean_theorem": "ConsistentRankingLawsEveryFixedFractionBelowOne.no_threshold_below_one",
+      "lean_statement_sha256": "328fc8dda0a6e22bd93dfa1557b6f93509a5e0b3585cbd2dd2e1dff33be32309",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The negation ranges over every real proposed threshold below one. Vanishing would have to hold for every positive fraction strictly above it and strictly below one. The proof uses the midpoint of one and the larger of zero and the proposed threshold, covering negative thresholds too."
+    },
+    {
+      "claim_id": "C5",
+      "is_main": false,
+      "informal_statement": "\"For \\(2\\le k\\le n\\le6\\) the exact values are\" `1/3` for `k = 2` and `3 ≤ n ≤ 6`, `1/18` for\n`(n, k) = (6, 3)`, and `0` otherwise.",
+      "lean_theorem": "ConsistentRankingLawsEveryFixedFractionBelowOne.exact_values_up_to_six",
+      "lean_statement_sha256": "d5425f02445b22e904da6240ad449609b5210ef52c6bc0aa547d18cc7ba65a99",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "All 15 admissible size and level pairs are included. Four level-two entries are 1/3, the entry at (6,3) is 1/18 and the ten remaining entries are zero. Lean proves both the least upper bound property and equality to GStar. Neither formulation requires attainment.",
+      "nonvacuous_witness": "ConsistentRankingLawsEveryFixedFractionBelowOne.Sanity.exact_values_up_to_six_nonvacuous"
+    },
+    {
+      "claim_id": "C6",
+      "is_main": false,
+      "informal_statement": "For \\(n\\ge4\\), a directed \\(n\\)-cycle with common forward price\n\\(1-\\eta\\), \\(0<\\eta<1\\), admits an \\((n-1)\\)-consistent model if and only if \\(1/n\\le\\eta\\le1-1/n\\).",
+      "lean_theorem": "ConsistentRankingLawsEveryFixedFractionBelowOne.directed_cycle_iff",
+      "lean_statement_sha256": "c276ebea933f1f2a474b24249940fd3d7c91a84c0f8469661af1fee58f895d50",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Numbering in cycle order gives precisely the successor edges with wraparound and common forward price 1 − η. For every such market with n ≥ 4 and 0 < η < 1, the equivalence at level n − 1 includes both endpoints. directedCycle_necessary uses triples and directedCycle_sufficient constructs a global law.",
+      "nonvacuous_witness": "ConsistentRankingLawsEveryFixedFractionBelowOne.Sanity.directed_cycle_iff_nonvacuous"
+    },
+    {
+      "claim_id": "C7",
+      "is_main": false,
+      "informal_statement": "At \\(n=3\\) every such \\(\\eta\\) is admissible at level two.",
+      "lean_theorem": "ConsistentRankingLawsEveryFixedFractionBelowOne.directed_triangle_admissible",
+      "lean_statement_sha256": "94228030be0538ea3a97e1f570a30d3262644b899c86255e815075e1763daa24",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Every market of the stated cycle form on three names is covered for all 0 < η < 1. The proof uses consistentModel_two for arbitrary markets, which yields the full requested interval without any triple constraint.",
+      "nonvacuous_witness": "ConsistentRankingLawsEveryFixedFractionBelowOne.Sanity.directed_triangle_admissible_nonvacuous"
+    },
+    {
+      "claim_id": "C8",
+      "is_main": false,
+      "informal_statement": "\"For all integers \\(n\\ge2\\) and \\(1\\le k\\le n\\),\"\n\\(G^*(n,k)\\le(n-k+1)(n-k)/(n(n-1))\\).",
+      "lean_theorem": "ConsistentRankingLawsEveryFixedFractionBelowOne.gluing_upper_bound",
+      "lean_statement_sha256": "6d4116e95d46079080621e95b33159c684d2905b20b9c06f379aae99bb44bcce",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The domain is n ≥ 2 and 1 ≤ k ≤ n. The numerator and denominator are real products after casting. Averaging over all cores of cardinality k − 1 gives precisely the displayed quotient, including 1 for k = 1 and 0 for k = n.",
+      "nonvacuous_witness": "ConsistentRankingLawsEveryFixedFractionBelowOne.Sanity.gluing_upper_bound_nonvacuous"
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking",
+      "discipline": "econ-finance",
+      "canonical_reference": "Davey and Priestley, Introduction to Lattices and Order, Cambridge University Press, Chapter 1 (linear orders). The opening definition of outcomes and the Rankings section give the strict order convention.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A ranking on a type α consists of a relation above and a proof that it is a strict total order. The type α carries no finiteness assumption."
+    },
+    {
+      "decl": "ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking.indicator",
+      "discipline": "econ-finance",
+      "canonical_reference": "Chen, Fortnow, Nikolova, Pennock, Betting on Permutations, EC 2007 (pair betting). The opening definition of the comparison indicator and the Rankings section specify the payoff event.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The value is the real number 1 when the first argument ranks above the second, and 0 otherwise, including for equal arguments."
+    },
+    {
+      "decl": "ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking.restrict",
+      "discipline": "econ-finance",
+      "canonical_reference": "Davey and Priestley, Introduction to Lattices and Order, Cambridge University Press, Chapter 1 (induced order on a subset). The Rankings section defines restriction for the local laws.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For finite sets B ⊆ A of names, the relation on B compares the same two elements after including them in A. It inherits the strict total order from the ranking of A."
+    },
+    {
+      "decl": "ConsistentRankingLawsEveryFixedFractionBelowOne.Market",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work in the opening market definition and the Markets and portfolios section. Chen, Fortnow, Nikolova, Pennock, Betting on Permutations, EC 2007 (pair betting). This is the reference for the underlying pair wager.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A market on Fin n specifies a finite set of unordered pairs and a real price function on ordered pairs. Quoted pairs must be off the diagonal with prices strictly between zero and one that sum to one across orientations. Other price entries are unrestricted."
+    },
+    {
+      "decl": "ConsistentRankingLawsEveryFixedFractionBelowOne.Market.pairs",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work in the Markets and portfolios section, in the convention for summing over unordered quotes.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The filter keeps exactly the ordered pairs with increasing indices whose unordered pair belongs to the quoted set. This selects one representative per quote."
+    },
+    {
+      "decl": "ConsistentRankingLawsEveryFixedFractionBelowOne.Portfolio",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work in the portfolio definition in Markets and portfolios.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Positions are real numbers on ordered pairs of names. Reversing the arguments negates the position for every pair, which forces zero on the diagonal."
+    },
+    {
+      "decl": "ConsistentRankingLawsEveryFixedFractionBelowOne.Portfolio.size",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work in the size formula in Markets and portfolios. The sum is the ℓ₁ norm on quoted coordinates as in Boyd and Vandenberghe, Convex Optimization, Cambridge University Press, Chapter 6 (ℓ₁ approximation).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Size sums absolute positions over the market’s selected pairs. It is zero for an empty set of quotes and carries no normalization condition."
+    },
+    {
+      "decl": "ConsistentRankingLawsEveryFixedFractionBelowOne.Portfolio.profit",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work in the profit formula in Markets and portfolios. Chen, Fortnow, Nikolova, Pennock, Betting on Permutations, EC 2007 (pair betting). The comparison event supplies the unit payoff.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Profit in a ranking sums the position times the difference between the real comparison indicator and the price over the selected quoted pairs. An empty sum gives zero."
+    },
+    {
+      "decl": "ConsistentRankingLawsEveryFixedFractionBelowOne.ConsistentModel",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work in the opening definition of a k-consistent model and the Consistent models section.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For every finite set of names with cardinality at most k, the family gives a probability mass function on rankings. Each quoted event has its specified real price as probability. Pushing the law forward by restriction to any subset gives exactly that subset’s law. The family includes the empty set."
+    },
+    {
+      "decl": "ConsistentRankingLawsEveryFixedFractionBelowOne.guaranteedProfits",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work in the definition of G* and the section on the supremum of the guaranteed profits.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A real number belongs to this set when it equals the infimum over all rankings of a portfolio’s profit in some market on n names admitting a k-consistent model, with the portfolio’s size exactly one in that market."
+    },
+    {
+      "decl": "ConsistentRankingLawsEveryFixedFractionBelowOne.GStar",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work in the opening definition of G*, in the section on the supremum of the guaranteed profits.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For any natural n and k this is the real supremum of guaranteedProfits n k. The real supremum operation gives zero on the empty set or a set unbounded above."
+    },
+    {
+      "decl": "ConsistentRankingLawsEveryFixedFractionBelowOne.HStar",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work in the definition of the limiting upper envelope H* immediately following G*.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For an arbitrary real d, this is the real limsup along the natural numbers at infinity of GStar at size n and level the natural floor of d times n. The natural floor is zero for negative inputs."
+    },
+    {
+      "decl": "ConsistentRankingLawsEveryFixedFractionBelowOne.Market.IsDirectedCycle",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work in the directed cycle definition and the finite cases on cycles.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The quoted set must equal the image of all names paired with their cyclic successors. Each forward price must be 1 − η. The predicate has no separate lower bound on n or interval hypothesis on η."
+    },
+    {
+      "decl": "ConsistentRankingLawsEveryFixedFractionBelowOne.Constants",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work in the Explicit constants section, in the record of parameters.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The record contains twenty natural number fields from s through n₀. It imposes no equations, inequalities or dependence between fields."
+    },
+    {
+      "decl": "ConsistentRankingLawsEveryFixedFractionBelowOne.constants",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work in the formulas in Explicit constants for the fixed-fraction theorem.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The function takes any real d. It uses the natural ceiling of 8/(1 − d), where division by zero gives zero. It uses natural infima for the prime and power of two, Nat.log for h, and rational division by six inside the ceiling for N₀. It computes W and n₀ along with the intermediate fields."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.ConsistentModel",
+      "kind": "junk_value_api",
+      "justification": "The event is measured under a PMF and has mass at most one by monotonicity and total mass one. ENNReal.toReal therefore converts a finite mass. prob_above identifies the result with the finite indicator mean."
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.ConsistentModel.mk",
+      "kind": "junk_value_api",
+      "justification": "The constructor requires law_above for probability mass functions. Each event has mass at most the mass of the whole space, one, excluding infinity before conversion."
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.ConsistentModel.mk.inj",
+      "kind": "junk_value_api",
+      "justification": "Constructor injectivity repeats the price field in its argument types. The event belongs to a PMF of total mass one, so the inherited conversion cannot send infinity to zero."
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.ConsistentModel.mk.injEq",
+      "kind": "junk_value_api",
+      "justification": "The generated equality for constructor arguments refers to the same law_above proof. Its event measure is bounded by one and the equality adds no conversion of an arbitrary extended real."
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.ConsistentModel.rec",
+      "kind": "junk_value_api",
+      "justification": "The recursor exposes the PMF and the price equation from the constructor. The mass in that equation is finite since it is a probability of an event."
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.GStar",
+      "kind": "junk_value_api",
+      "justification": "For n ≥ 2, single_contract and bddAbove_guaranteedProfits give nonemptiness and boundedness. isLUB_GStar proves the least upper bound property. For n < 2 no unit portfolio exists, so the empty real supremum is zero as in GStar_nonneg. These initial terms do not affect the limits."
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.Market",
+      "kind": "nat_truncating_sub",
+      "justification": "price_swap subtracts a real price from real one. No natural subtraction occurs."
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.Market.IsDirectedCycle",
+      "kind": "nat_truncating_sub",
+      "justification": "η and the forward price are real. The subtraction 1 − η is in the reals for every argument."
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.Portfolio.profit",
+      "kind": "nat_truncating_sub",
+      "justification": "Both the indicator and price are real. Their difference retains losses, including negative values."
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.constants",
+      "kind": "division_operator",
+      "justification": "The division defining s is real. On 0 < d < 1 its denominator is positive. At d = 1 the total function divides by zero and returns zero for that quotient, outside the claimed range. The other quotient divides a rational cast by six before taking the ceiling."
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.constants",
+      "kind": "junk_value_api",
+      "justification": "Unbounded primes and powers of two give nonempty sets. constants_q and least_power_of_two show that the infima satisfy the defining tests. Nat.sInf_le gives minimality. The argument 2T is itself a power of two, so two_pow_log and Sanity.constants_h certify the exact logarithm."
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.constants",
+      "kind": "nat_truncating_sub",
+      "justification": "The subtraction 1 − d takes place in ℝ before the natural ceiling. constants_s_bounds handles the claimed open interval."
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.directed_cycle_iff",
+      "kind": "division_operator",
+      "justification": "The denominator of each reciprocal is n cast to ℝ. The hypothesis n ≥ 4 makes it positive, including at the smallest allowed size."
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.directed_cycle_iff",
+      "kind": "nat_truncating_sub",
+      "justification": "The natural cutoff n − 1 is the ordinary predecessor since n ≥ 4. The separate subtraction forming the upper endpoint is real."
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.exact_values_up_to_six",
+      "kind": "division_operator",
+      "justification": "The IsLUB and GStar expressions use the same real branches with denominators 3 and 18. Both are positive, so neither integer division nor a zero denominator affects the values."
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.gluing_upper_bound",
+      "kind": "division_operator",
+      "justification": "For n ≥ 2 the real denominator n(n − 1) is strictly positive. The zero at k = n comes from the numerator."
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.gluing_upper_bound",
+      "kind": "nat_truncating_sub",
+      "justification": "Casts to ℝ precede both differences in the displayed fraction. The natural counts inside the proof use k ≥ 1 and n ≥ 2 for k − 1 and n − 2."
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.guaranteedProfits",
+      "kind": "junk_value_api",
+      "justification": "Ranking.ofPerm_bijective and Ranking.card identify finitely many rankings, including the identity order at every size. The infimum over this nonempty finite range of real profits is attained."
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.hidden_profit_explicit",
+      "kind": "division_operator",
+      "justification": "The first conjunct supplies W > 0, established by the construction at n₀. The cast to ℝ preserves positivity, hence 2W is nonzero in both bounds."
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.limiting_envelope_pos",
+      "kind": "division_operator",
+      "justification": "The proof obtains W > 0 from hidden_profit_explicit before using the real reciprocal. The first conjunct also states strict positivity of 1/(2W)."
+    }
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "shipped_source_files": 44
+}

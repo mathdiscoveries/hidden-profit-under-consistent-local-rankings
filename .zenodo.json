@@ -1,0 +1,96 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Hidden profit under consistent local ranking laws",
+  "description": "A market quotes prices for bets that one name finishes above another, for some pairs of n names. A k-consistent model gives every set of at most k names a probability law on its rankings. The laws match all quoted prices, and the law of a set restricts to the law of each subset. G*(n,k) is the supremum of the profit per unit of portfolio size that is guaranteed in every ranking, over all markets with a k-consistent model. This package proves that for every fixed 0<d<1 there is a constant c>0, depending on d, with G*(n,floor(d n)) >= c for all large n. The constants are explicit. It also proves the exact values of G*(n,k) for 2<=k<=n<=6, the upper bound (n-k+1)(n-k)/(n(n-1)) for n>=2 and 1<=k<=n, and, for a directed cycle on n>=3 names with equal forward prices, which prices admit an (n-1)-consistent model. Lean proves 8 of 8 compared statements without external hypotheses. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "ranking market",
+    "permutation betting",
+    "static arbitrage",
+    "linear ordering polytope",
+    "Sherali-Adams hierarchy",
+    "local consistency",
+    "q-fin.MF",
+    "math.CO",
+    "math.PR",
+    "cs.CC",
+    "MSC 2020: 91G15",
+    "MSC 2020: 60C05",
+    "MSC 2020: 90C27",
+    "MSC 2020: 06A05"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.5281/zenodo.25776382",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://mathdiscoveries.org/results/hidden-profit-under-consistent-local-rankings",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1145/1536414.1536455",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:1507.00662",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2602.16810",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1145/1250910.1250957",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:0804.2288",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1016/j.jmp.2006.01.001",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/S0304-3975(00)00157-2",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1109/FOCS.2008.74",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/3-540-61576-8_77",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.3389/fpsyg.2010.00148",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems."
+}

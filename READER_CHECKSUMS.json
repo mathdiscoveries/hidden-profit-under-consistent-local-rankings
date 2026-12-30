@@ -1,0 +1,179 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
+  "files": [
+    {
+      "path": "CITATION.cff",
+      "source_sha256": "c324177410131c14bd8c2cfd6f91268323bea9e1bcbbd73003b21d8c24e04de6",
+      "source_lines": 10,
+      "reader_sha256": "b6ac9e3f1134618697e1e237652a0e02c542fa0e8d2e6ece31de352a4b341f01",
+      "reader_lines": 11,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "ConsistentRankingLawsEveryFixedFractionBelowOne/Characters.lean",
+      "source_sha256": "5a418767c4e2c9fad0ff67930cad7ef6c38e330914650bf36ddc48524b63ce2f",
+      "source_lines": 223,
+      "reader_sha256": "5a418767c4e2c9fad0ff67930cad7ef6c38e330914650bf36ddc48524b63ce2f",
+      "reader_lines": 223,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "8cc6f72d861d77420a5e45b37dc010813dd3d86737194dd6c35ce4e30324fc32",
+      "dossier_code_sha256": "b7fbabe06e24e62895d7e61961fb568b3c75c26c0b7f5e59a9beedac5035c216",
+      "dossier_doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          35,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "mod_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          126,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ConsistentRankingLawsEveryFixedFractionBelowOne/Constants.lean",
+      "source_sha256": "24a195f58d4363b4516655f539a744bcd9a1b4db359a4a613d68626dd9ee34a7",
+      "source_lines": 264,
+      "reader_sha256": "24a195f58d4363b4516655f539a744bcd9a1b4db359a4a613d68626dd9ee34a7",
+      "reader_lines": 264,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "c3f2625789245ff7a7459d09d66e650c4c97a0dda8bc44410a7bb87c0bdaee25",
+      "dossier_code_sha256": "013df3b7744450672cc60cda2796d31ffae20ea1e8b02132a3430c4a3b7779db",
+      "dossier_doc_slots": [
+        [
+          6,
+          false,
+          "mod_doc"
+        ],
+        [
+          9,
+          false,
+          "mod_doc"
+        ],
+        [
+          11,
+          false,
+          "decl_doc"
+        ],
+        [
+          15,
+          false,
+          "decl_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          69,
+          false,
+          "decl_doc"
+        ],
+        [
+          177,
+          false,
+          "mod_doc"
+        ],
+        [
+          177,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ConsistentRankingLawsEveryFixedFractionBelowOne/fidelity-packet-record.json",
+      "source_sha256": "cbad3491418abc2e1d3e4dffaf252bc5909342067afc2a1458c3d9ffd4b71f22",
+      "source_lines": 151,
+      "reader_sha256": "517e947f279ccf1312245f2d6dfcc6b594a5339c737e8336bac4f14ef0d78b2b",
+      "reader_lines": 146,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "ConsistentRankingLawsEveryFixedFractionBelowOne/fidelity.json",
+      "source_sha256": "d3e91c56f0f52f970c601b30cbc9172ff5664a7d9074aaeb22a850803836d9d4",
+      "source_lines": 398,
+      "reader_sha256": "5c9af564f051e662a3590e638e9b877f23c43337622e58d6d8b8e45f07c36322",
+      "reader_lines": 381,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
+      "path": "ConsistentRankingLawsEveryFixedFractionBelowOne/receipt.json",
+      "source_sha256": "651d200dc3c4828e742a73d2e6902b2ccff55fe134088f643f0242c3469fa4a5",
+      "source_lines": 5084,
+      "reader_sha256": "8d6f3dbb1328bd5f8a1a057d5ac53f395ccaf1a5662d44812936a9207b0fb4dc",
+      "reader_lines": 4717,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "1daac6b1c8b69a356d8824c8d5338b15e2595602c381a9e8c6e5349cb0824cb8",
+      "source_lines": 131,
+      "reader_sha256": "d30925c25bb4ec4cb785ae7a6e2523449d49afe6fbee3d21b9e2a29baf12f1be",
+      "reader_lines": 133,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "503e2c42a5f71964f3acd6e2498b2458f584539b71bc97f6051acefc459930f3",
+      "source_lines": 238,
+      "reader_sha256": "255aaef3b1c757d1136889b3bf361adee8764af55a854f23749a58a80e212913",
+      "reader_lines": 238,
+      "summary": "standalone reader metadata export; reader prose normalized"
+    },
+    {
+      "path": "sources/litsearch.md",
+      "source_sha256": "604f4bfec4b57adb10fc00dc28a292a5f72a90cca52d2e46b15f217d1efc7c45",
+      "source_lines": 86,
+      "reader_sha256": "61ab4e7a04eeeecde89c524fe0f5075aeff633f5be05b14fef345dc96b938daa",
+      "reader_lines": 88,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "sources/proof.md",
+      "source_sha256": "932ceeb90cf117471603afb71a42d4237222c5e0111ca2993532254d029fbccb",
+      "source_lines": 327,
+      "reader_sha256": "f5092a7ec856397ad11a5987773f13e7eadac10fc5e35adf548d40e07503dc51",
+      "reader_lines": 329,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}

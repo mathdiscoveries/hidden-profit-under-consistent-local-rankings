@@ -1,0 +1,146 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "3368371012a30c773e997e033b1aae7f2b233057276c19011c469174daa6f26e",
+    "lake-manifest.json": "7410f53274a8035dfe5104844551aa31ad545c79407a4409f551921d68207bdd",
+    "lakefile.toml": "ae45461b2939a33b57b697b86e1c014a11886c21b198cbb1f946e3f9f8860a74",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "b5964785ee9e00e54bc3dce8f2595528d3932adf58a379051642f251a27e8cc4",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.ConsistentModel.mk",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.ConsistentModel.mk.inj",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.ConsistentModel.mk.injEq",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.ConsistentModel.rec",
+        "details": [
+          "ENNReal.toReal"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.GStar",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.constants",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Rat",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.constants",
+        "details": [
+          "InfSet.sInf",
+          "Nat.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.directed_cycle_iff",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.directed_cycle_iff",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.exact_values_up_to_six",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.gluing_upper_bound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.guaranteedProfits",
+        "details": [
+          "iInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.hidden_profit_explicit",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.limiting_envelope_pos",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      }
+    ],
+    "nonvacuity": {
+      "ConsistentRankingLawsEveryFixedFractionBelowOne.directed_cycle_iff": "∃ (n : ℕ) (_ : 4 ≤ n) (η : ℝ) (_ : 0 < η) (_ : η < 1) (M : ConsistentRankingLawsEveryFixedFractionBelowOne.Market n) (_ : M.IsDirectedCycle η), True",
+      "ConsistentRankingLawsEveryFixedFractionBelowOne.directed_triangle_admissible": "∃ (η : ℝ) (_ : 0 < η) (_ : η < 1) (M : ConsistentRankingLawsEveryFixedFractionBelowOne.Market 3) (_ : M.IsDirectedCycle η), True",
+      "ConsistentRankingLawsEveryFixedFractionBelowOne.exact_values_up_to_six": "∃ (n : ℕ) (k : ℕ) (_ : 2 ≤ k) (_ : k ≤ n) (_ : n ≤ 6), True",
+      "ConsistentRankingLawsEveryFixedFractionBelowOne.gluing_upper_bound": "∃ (n : ℕ) (k : ℕ) (_ : 2 ≤ n) (_ : 1 ≤ k) (_ : k ≤ n), True",
+      "ConsistentRankingLawsEveryFixedFractionBelowOne.hidden_profit_explicit": "∃ (d : ℝ) (_ : 0 < d) (_ : d < 1), True",
+      "ConsistentRankingLawsEveryFixedFractionBelowOne.hidden_profit_pos": "∃ (d : ℝ) (_ : 0 < d) (_ : d < 1), True",
+      "ConsistentRankingLawsEveryFixedFractionBelowOne.limiting_envelope_pos": "∃ (d : ℝ) (_ : 0 < d) (_ : d < 1), True",
+      "ConsistentRankingLawsEveryFixedFractionBelowOne.no_threshold_below_one": "True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "ConsistentRankingLawsEveryFixedFractionBelowOne.directed_cycle_iff": "c276ebea933f1f2a474b24249940fd3d7c91a84c0f8469661af1fee58f895d50",
+      "ConsistentRankingLawsEveryFixedFractionBelowOne.directed_triangle_admissible": "94228030be0538ea3a97e1f570a30d3262644b899c86255e815075e1763daa24",
+      "ConsistentRankingLawsEveryFixedFractionBelowOne.exact_values_up_to_six": "d5425f02445b22e904da6240ad449609b5210ef52c6bc0aa547d18cc7ba65a99",
+      "ConsistentRankingLawsEveryFixedFractionBelowOne.gluing_upper_bound": "6d4116e95d46079080621e95b33159c684d2905b20b9c06f379aae99bb44bcce",
+      "ConsistentRankingLawsEveryFixedFractionBelowOne.hidden_profit_explicit": "07f291f009d4db705135ed0928c772da5cd8502e78aa75f2a08613060a3ef932",
+      "ConsistentRankingLawsEveryFixedFractionBelowOne.hidden_profit_pos": "2bb3b21615c2e2250112a3c3f43cf69655e0ad19b8f9b163b45335d9d9c1ca83",
+      "ConsistentRankingLawsEveryFixedFractionBelowOne.limiting_envelope_pos": "a869fac6b3c6defb2fa2fffd968e9916a4f121309c807ba2c902a44412abe2ef",
+      "ConsistentRankingLawsEveryFixedFractionBelowOne.no_threshold_below_one": "328fc8dda0a6e22bd93dfa1557b6f93509a5e0b3585cbd2dd2e1dff33be32309"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "ConsistentRankingLawsEveryFixedFractionBelowOne"
+}

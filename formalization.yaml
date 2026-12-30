@@ -1,0 +1,238 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Hidden profit under consistent local ranking laws"
+  description: "A market quotes prices for bets that one name finishes above another, for some pairs of n names. A k-consistent model gives every set of at most k names a probability law on its rankings. The laws match all quoted prices, and the law of a set restricts to the law of each subset. G*(n,k) is the supremum of the profit per unit of portfolio size that is guaranteed in every ranking, over all markets with a k-consistent model. This package proves that for every fixed 0<d<1 there is a constant c>0, depending on d, with G*(n,floor(d n)) >= c for all large n. The constants are explicit. It also proves the exact values of G*(n,k) for 2<=k<=n<=6, the upper bound (n-k+1)(n-k)/(n(n-1)) for n>=2 and 1<=k<=n, and, for a directed cycle on n>=3 names with equal forward prices, which prices admit an (n-1)-consistent model. Lean proves 8 of 8 compared statements without external hypotheses. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/hidden-profit-under-consistent-local-rankings"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["q-fin.MF", "math.CO", "math.PR", "cs.CC"]
+  msc2020: ["91G15", "60C05", "90C27", "06A05"]
+
+sources:
+  - title: "Hidden profit under consistent local ranking laws"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://doi.org/10.5281/zenodo.25776382"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.25776382"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "hidden_profit_explicit and hidden_profit_pos formalize the fixed-fraction theorem of the companion page. The other compared theorems formalize its consequences, its table of small cases, its result on directed cycles and its upper bound. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/hidden-profit-under-consistent-local-rankings."
+  - title: "Hidden sure profit under consistent local ranking models is asymptotically at most (1-d)^2"
+    authors:
+      - "Tyler B. Hughes"
+    id: "unpublished-companion:hidden-profit-under-consistent-local-models-prove"
+    type: paper
+    location: "https://mathdiscoveries.org/results/hidden-profit-under-consistent-local-rankings"
+    relationship: adapts
+    author_endorsement: participated
+    note: "Unpublished partial study of the same market. This paper gives its own proofs. gluing_upper_bound extends the common set argument to k = 1. directed_cycle_iff and directed_triangle_admissible cover the cycle at level n minus one. exact_values_up_to_six includes the values through five names and sharpens the six-name fence lower bound to equality at level three."
+  - title: "Consistent local ranking models cap hidden sure profit at (1−d)²/2 by coupling through a frozen core"
+    authors:
+      - "Tyler B. Hughes"
+    id: "unpublished-companion:hidden-profit-under-consistent-local-models-synthesis"
+    type: paper
+    location: "Unpublished study of the frozen core bound"
+    relationship: background
+    author_endorsement: participated
+    note: "A companion work of ours, not public yet. It proposes the upper bound (n-k+2)(n-k+1)/(2n(n-1)) for 2 <= k <= n, which is smaller than the bound of gluing_upper_bound if n-k >= 3. It is not formalized here."
+  - title: "A square-root threshold for hidden profit in ranking markets with few quoted pairs"
+    authors:
+      - "Tyler B. Hughes"
+    id: "unpublished-companion:hidden-profit-any-partial-market-check-synthesis"
+    type: paper
+    location: "Not public yet. The theorem on uniform bounds with a budget of quoted pairs"
+    relationship: background
+    author_endorsement: participated
+    note: "A companion work of ours, not public yet, on markets in which no portfolio inside a set of at most k names has a sure profit. This condition is weaker than a k-consistent model, because the laws of overlapping sets need not agree. Its lower bounds therefore do not give those of this package."
+  - title: "Integrality gaps for Sherali-Adams relaxations"
+    authors:
+      - "Moses Charikar"
+      - "Konstantin Makarychev"
+      - "Yury Makarychev"
+    id: "https://doi.org/10.1145/1536414.1536455"
+    type: paper
+    location: "STOC 2009, 283-292, https://doi.org/10.1145/1536414.1536455"
+    relationship: background
+    author_endorsement: n/a
+    note: "This explains the correction to the C1 comparison in the search log (sources/litsearch.md). For each 0 < ε < 1/4, Theorem 7.1 gives Maximum Acyclic Subgraph examples of infinitely many sizes n. The arc weights sum to one. For some fixed 0 < γ < 1, consistent local orders through size n^γ have expected forward weight at least 1 − ε. Every global order has forward weight at most 1/2 + ε. Short the forward bets in proportion to their weights and cancel opposite positions. The stake is at most one. Mixing in arbitrarily little uniform noise makes prices strictly interior, so the supremal additive margin per unit of absolute stake is at least 1/2 − 2ε. This sublinear level leaves the fixed-fraction question open. We checked the statement and construction in the full text."
+  - title: "On the Approximability of Digraph Ordering"
+    authors:
+      - "Sreyash Kenkre"
+      - "Vinayaka Pandit"
+      - "Manish Purohit"
+      - "Rishi Saket"
+    id: "https://arxiv.org/abs/1507.00662"
+    type: paper
+    location: "arXiv:1507.00662"
+    relationship: background
+    author_endorsement: n/a
+    note: "An integrality gap for sublinearly many rounds of the Sherali-Adams hierarchy, for ordering the vertices of a directed graph. The ordering result was read in the full text. Journal version doi:10.1007/s00453-016-0227-7."
+  - title: "Separations above TFNP from Sherali-Adams Lower Bounds"
+    authors:
+      - "Noah Fleming"
+      - "Anna Gal"
+      - "Deniz Imrek"
+      - "Christophe Marciot"
+    id: "https://arxiv.org/abs/2602.16810"
+    type: paper
+    location: "arXiv:2602.16810"
+    relationship: background
+    author_endorsement: n/a
+    note: "This corrects the C3 entry and the C3 comparison in the search log (sources/litsearch.md). The O(n) in the entry expresses an upper bound. For the Linear Ordering Principle, Fleming and coauthors credit Dantchev and coauthors with the ordinary high-degree pseudo-expectation. Fleming and coauthors construct a Σ₂-pseudo-expectation of degree n/400 − 1 in Theorem 4.1. This yields a linear degree lower bound for Σ₂-uSA refutations. We checked the attribution and theorem in the full text."
+  - title: "Betting on permutations"
+    authors:
+      - "Yiling Chen"
+      - "Lance Fortnow"
+      - "Evdokia Nikolova"
+      - "David M. Pennock"
+    id: "https://doi.org/10.1145/1250910.1250957"
+    type: paper
+    location: "EC 2007, 326-335, https://doi.org/10.1145/1250910.1250957"
+    relationship: background
+    author_endorsement: n/a
+    note: "Bets that one candidate finishes above another. Computing the optimum worst-case profit for indivisible pair bets is NP-hard. The auctioneer problem does not impose agreement of ranking laws on overlapping groups."
+  - title: "Parimutuel Betting on Permutations"
+    authors:
+      - "Shipra Agrawal"
+      - "Zizhuo Wang"
+      - "Yinyu Ye"
+    id: "https://arxiv.org/abs/0804.2288"
+    type: paper
+    location: "arXiv:0804.2288"
+    relationship: background
+    author_endorsement: n/a
+    note: "A market mechanism for bets on the positions of the candidates, with marginal prices that can be computed in polynomial time. The full text was not read."
+  - title: "Facets of the linear ordering polytope: A unification for the fence family through weighted graphs"
+    authors:
+      - "Jean-Paul Doignon"
+      - "Samuel Fiorini"
+      - "Gwenaël Joret"
+    id: "https://doi.org/10.1016/j.jmp.2006.01.001"
+    type: paper
+    location: "Journal of Mathematical Psychology 50 (2006), 251-262, https://doi.org/10.1016/j.jmp.2006.01.001"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "We independently prove the three-fence inequality on six names, the case of three matched pairs in Section 2, equation (2) of Doignon, Fiorini and Joret. Our score is the negative of its left side. The written proof counts the off-diagonal comparisons forced by pairs of diagonal wins. In Lean, fence_score_check checks that the score is at least −1 on all 720 rankings. The proof of fence_profit uses that bound, and one_eighteenth_le gives G*(6, 3) ≥ 1/18 in exact_values_up_to_six. We make no claim about facets. The original comparison used only the abstract. We later checked the statement on page 4 of the authors’ manuscript (https://gjoret.be/papers/facets-JMP.pdf#page=4)."
+  - title: "Linear lower bound on degrees of Positivstellensatz calculus proofs for the parity"
+    authors:
+      - "Dima Grigoriev"
+    id: "https://doi.org/10.1016/S0304-3975(00)00157-2"
+    type: paper
+    location: "Theoretical Computer Science 259 (2001), 613-622, https://doi.org/10.1016/S0304-3975(00)00157-2"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Lower bounds for refutations of parity equations. The signed law of sum_sigma_mul_normSq_nonneg, which gives the squared moduli of functions of low degree a nonnegative mean although the equations have no solution, uses this method for equations over a prime field. The proof was consulted in the full text."
+  - title: "Linear Level Lasserre Lower Bounds for Certain k-CSPs"
+    authors:
+      - "Grant Schoenebeck"
+    id: "https://doi.org/10.1109/FOCS.2008.74"
+    type: paper
+    location: "FOCS 2008, 593-602, https://doi.org/10.1109/FOCS.2008.74"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "Lower bounds at a linear level for random constraint satisfaction problems. The signed law of sum_sigma_mul_normSq_nonneg, built from equations in which every small combination has many variables, uses this method. The proof was consulted in the full text."
+  - title: "Double description method revisited"
+    authors:
+      - "Komei Fukuda"
+      - "Alain Prodon"
+    id: "https://doi.org/10.1007/3-540-61576-8_77"
+    type: paper
+    location: "Combinatorics and Computer Science, LNCS 1120 (1996), 91-111, https://doi.org/10.1007/3-540-61576-8_77"
+    relationship: adapts
+    author_endorsement: n/a
+    note: "The double description method for the rays of a cone. IsRayList.step proves one step of the method, and inCone_run proves that the program used for the small cases is correct. Only the bibliographic record was read for this package."
+
+  - title: "Testing Transitivity of Preferences on Two-Alternative Forced Choice Data"
+    authors: ["Michel Regenwetter", "Jason Dana", "Clintin P. Davis-Stober"]
+    id: "https://doi.org/10.3389/fpsyg.2010.00148"
+    type: paper
+    location: "Full text, discussion of the linear ordering polytope"
+    relationship: independently-proves
+    author_endorsement: n/a
+    note: "The article reviews the classical sufficiency of triangle constraints through five names. The zero cases at these sizes in exact_values_up_to_six rederive the corresponding implication for profits by finite certificates."
+  - title: "Consistency, Acyclicity, and Positive Semirings"
+    authors: ["Albert Atserias", "Phokion G. Kolaitis"]
+    id: "https://arxiv.org/abs/2009.09488"
+    type: paper
+    location: "arXiv:2009.09488"
+    relationship: background
+    author_endorsement: n/a
+    note: "The abstract describes the general connection between acyclicity and extension. The paper here constructs the common order directly."
+
+lean:
+  version: "leanprover/lean4:v4.35.0"
+  mathlib_version: "v4.35.0"
+  target: "ConsistentRankingLawsEveryFixedFractionBelowOne"
+  challenge_file: "Challenge.lean"
+  solution_file: "Solution.lean"
+  comparator_config: "comparator.json"
+  verify_file: "ConsistentRankingLawsEveryFixedFractionBelowOne/Verify.lean"
+  sanity_file: "ConsistentRankingLawsEveryFixedFractionBelowOne/Sanity.lean"
+
+verification:
+  status: "verified"
+  compared_theorems: 8
+  exact_claims: 8
+  total_claims: 8
+  sorry_count: 0
+  native_decide_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  human_refereed: false
+  disclosure: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations:
+  - title: "A square-root threshold for hidden profit in ranking markets with few quoted pairs"
+    id: "A square-root threshold for hidden profit in ranking markets with few quoted pairs (not published)"
+    relationship: independent
+    note: "Lean package by the same author, not public yet, on markets in which no portfolio inside a set of at most k names has a sure profit. The laws of overlapping sets need not agree there. No code is shared."
+
+status:
+  scope: "All 8 compared statements. None has an external hypothesis."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "Lean checks the proofs and reports the axioms of the theorems. The lists of integers for the cases with five and six names were computed outside Lean, and the kernel tests everything that the proofs use of them."
+      prompting_notes: "The statements and the proofs were written from the source statement and its written proof."
+  spend_usd: "not tracked"
+  notes: "AI systems handled mathematical discovery, proof drafting and Lean 4 formalization. The human author built and operated the automated workflow and oversees release decisions. The Lean 4 kernel checked the library and Verify.lean reported the axioms. Challenge.lean contains sorry placeholders for the comparator. Specific AI model names and versions are not included in this archive."
+
+fidelity:
+  divergences: "The n names are the elements of Fin n, and the sums over quoted pairs count each pair once, with the smaller index first. The proof of the fixed-fraction theorem uses finite sums over residues in place of integrals over the torus, and another nonnegative correction of the signed law. The table of small cases uses one certificate method for the supporting inequalities and for the region at level three. sources/lean-proof.md compares the two proofs step by step."
+
+review:
+  status: unchecked
+  reviewers: []
+  notes: "No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "ConsistentRankingLawsEveryFixedFractionBelowOne"
+  theorems:
+    - name: "hidden_profit_explicit"
+      informal: "Let 0 < d < 1 and let W and n0 be the explicit constants at d. Then W > 0. For every n >= n0 there is a market on n names that has a floor(d n)-consistent model, and a portfolio of size 1 in it whose profit is at least 1/(2W) in every ranking. Hence G*(n, floor(d n)) >= 1/(2W) for every n >= n0."
+    - name: "hidden_profit_pos"
+      informal: "For every real d with 0 < d < 1 there are a constant c > 0 and a size n0 with G*(n, floor(d n)) >= c for every n >= n0. The constant c depends on d and not on n."
+    - name: "limiting_envelope_pos"
+      informal: "Let 0 < d < 1 and let W be the explicit constant at d. Then H*(d), the limsup of G*(n, floor(d n)), is at least the liminf of G*(n, floor(d n)), which is at least 1/(2W) > 0."
+    - name: "no_threshold_below_one"
+      informal: "There is no real d0 < 1 such that H*(d) = 0 for all d with 0 < d < 1 and d0 < d."
+    - name: "exact_values_up_to_six"
+      informal: "For 2 <= k <= n <= 6, G*(n,k) is 1/3 if k = 2 and n >= 3, it is 1/18 if n = 6 and k = 3, and it is 0 otherwise. This value is the least upper bound of the set of guaranteed profits."
+    - name: "gluing_upper_bound"
+      informal: "For n >= 2 and 1 <= k <= n, G*(n,k) <= (n-k+1)(n-k)/(n(n-1))."
+    - name: "directed_cycle_iff"
+      informal: "Let n >= 4 and 0 < eta < 1. A market that is a directed n-cycle with common forward price 1-eta has an (n-1)-consistent model if and only if 1/n <= eta <= 1-1/n."
+    - name: "directed_triangle_admissible"
+      informal: "For every eta with 0 < eta < 1, a market that is a directed 3-cycle with common forward price 1-eta has a 2-consistent model."

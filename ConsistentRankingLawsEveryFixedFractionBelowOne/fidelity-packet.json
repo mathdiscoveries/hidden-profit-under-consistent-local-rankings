@@ -1,0 +1,702 @@
+{
+  "definitions": [
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "law",
+              "type": "(A : Finset (Fin n)) → A.card ≤ k → PMF (ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking ↥A)"
+            },
+            {
+              "binder": "explicit",
+              "name": "law_above",
+              "type": "∀ (A : Finset (Fin n)) (hA : A.card ≤ k) (i j : ↥A), s(↑i, ↑j) ∈ M.quoted → ((law A hA).toOuterMeasure {R : ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking ↥A | R.above i j}).toReal = M.price ↑i ↑j",
+              "type_typed": "∀ (A : Finset (Fin n)) (hA : A.card ≤ k) (i j : ↥A), s((↑i : Fin n), (↑j : Fin n)) ∈ M.quoted → (((law A hA).toOuterMeasure : Set (ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking ↥A) → ENNReal) {R : ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking ↥A | R.above i j}).toReal = M.price (↑i : Fin n) (↑j : Fin n)"
+            },
+            {
+              "binder": "explicit",
+              "name": "law_restrict",
+              "type": "∀ (A B : Finset (Fin n)) (hA : A.card ≤ k) (h : B ⊆ A), PMF.map (ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking.restrict h) (law A hA) = law B ⋯"
+            }
+          ],
+          "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.ConsistentModel.mk",
+          "type": "{n k : ℕ} →\n  {M : ConsistentRankingLawsEveryFixedFractionBelowOne.Market n} →\n    (law : (A : Finset (Fin n)) → A.card ≤ k → PMF (ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking ↥A)) →\n      (∀ (A : Finset (Fin n)) (hA : A.card ≤ k) (i j : ↥A),\n          s(↑i, ↑j) ∈ M.quoted →\n            ((law A hA).toOuterMeasure\n                  {R : ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking ↥A | R.above i j}).toReal =\n              M.price ↑i ↑j) →\n        (∀ (A B : Finset (Fin n)) (hA : A.card ≤ k) (h : B ⊆ A),\n            PMF.map (ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking.restrict h) (law A hA) = law B ⋯) →\n          ConsistentRankingLawsEveryFixedFractionBelowOne.ConsistentModel k M"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "law",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.ConsistentModel.law",
+          "type": "(A : Finset (Fin n)) → A.card ≤ k → PMF (ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking ↥A)"
+        },
+        {
+          "binder": "explicit",
+          "name": "law_above",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.ConsistentModel.law_above",
+          "type": "∀ (A : Finset (Fin n)) (hA : A.card ≤ k) (i j : ↥A), s(↑i, ↑j) ∈ M.quoted → ((law A hA).toOuterMeasure {R : ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking ↥A | R.above i j}).toReal = M.price ↑i ↑j",
+          "type_typed": "∀ (A : Finset (Fin n)) (hA : A.card ≤ k) (i j : ↥A), s((↑i : Fin n), (↑j : Fin n)) ∈ M.quoted → (((law A hA).toOuterMeasure : Set (ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking ↥A) → ENNReal) {R : ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking ↥A | R.above i j}).toReal = M.price (↑i : Fin n) (↑j : Fin n)"
+        },
+        {
+          "binder": "explicit",
+          "name": "law_restrict",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.ConsistentModel.law_restrict",
+          "type": "∀ (A B : Finset (Fin n)) (hA : A.card ≤ k) (h : B ⊆ A), PMF.map (ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking.restrict h) (law A hA) = law B ⋯"
+        }
+      ],
+      "kind": "structure",
+      "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.ConsistentModel",
+      "type": "{n : ℕ} → ℕ → ConsistentRankingLawsEveryFixedFractionBelowOne.Market n → Type"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "s",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "K",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "D",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "C",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "B",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "q",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "P",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "L",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "T",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "h",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "b₀",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "R",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "U",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "V",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "c",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "H",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "Z",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "W",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "N₀",
+              "type": "ℕ"
+            },
+            {
+              "binder": "explicit",
+              "name": "n₀",
+              "type": "ℕ"
+            }
+          ],
+          "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.Constants.mk",
+          "type": "ℕ →\n  ℕ →\n    ℕ →\n      ℕ →\n        ℕ →\n          ℕ →\n            ℕ →\n              ℕ →\n                ℕ →\n                  ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ConsistentRankingLawsEveryFixedFractionBelowOne.Constants"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "s",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Constants.s",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "K",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Constants.K",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "D",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Constants.D",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "C",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Constants.C",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "B",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Constants.B",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "q",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Constants.q",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "P",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Constants.P",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "L",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Constants.L",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "T",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Constants.T",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "h",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Constants.h",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "b₀",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Constants.b₀",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "R",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Constants.R",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "U",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Constants.U",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "V",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Constants.V",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "c",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Constants.c",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "H",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Constants.H",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "Z",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Constants.Z",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "W",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Constants.W",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "N₀",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Constants.N₀",
+          "type": "ℕ"
+        },
+        {
+          "binder": "explicit",
+          "name": "n₀",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Constants.n₀",
+          "type": "ℕ"
+        }
+      ],
+      "kind": "structure",
+      "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.Constants",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.GStar",
+      "type": "ℕ → ℕ → ℝ",
+      "value": "fun (n k : ℕ) => sSup (ConsistentRankingLawsEveryFixedFractionBelowOne.guaranteedProfits n k)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.HStar",
+      "type": "ℝ → ℝ",
+      "value": "fun (d : ℝ) =>\n  Filter.limsup (fun (n : ℕ) => ConsistentRankingLawsEveryFixedFractionBelowOne.GStar n ⌊d * ↑n⌋₊) Filter.atTop",
+      "value_typed": "fun (d : ℝ) =>\n  Filter.limsup (fun (n : ℕ) => ConsistentRankingLawsEveryFixedFractionBelowOne.GStar n ⌊d * (↑n : ℝ)⌋₊) Filter.atTop"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "quoted",
+              "type": "Finset (Sym2 (Fin n))"
+            },
+            {
+              "binder": "explicit",
+              "name": "price",
+              "type": "Fin n → Fin n → ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "distinct",
+              "type": "∀ e ∈ quoted, ¬e.IsDiag"
+            },
+            {
+              "binder": "explicit",
+              "name": "price_pos",
+              "type": "∀ (i j : Fin n), s(i, j) ∈ quoted → 0 < price i j"
+            },
+            {
+              "binder": "explicit",
+              "name": "price_lt_one",
+              "type": "∀ (i j : Fin n), s(i, j) ∈ quoted → price i j < 1"
+            },
+            {
+              "binder": "explicit",
+              "name": "price_swap",
+              "type": "∀ (i j : Fin n), s(i, j) ∈ quoted → price j i = 1 - price i j"
+            }
+          ],
+          "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.Market.mk",
+          "type": "{n : ℕ} →\n  (quoted : Finset (Sym2 (Fin n))) →\n    (price : Fin n → Fin n → ℝ) →\n      (∀ e ∈ quoted, ¬e.IsDiag) →\n        (∀ (i j : Fin n), s(i, j) ∈ quoted → 0 < price i j) →\n          (∀ (i j : Fin n), s(i, j) ∈ quoted → price i j < 1) →\n            (∀ (i j : Fin n), s(i, j) ∈ quoted → price j i = 1 - price i j) →\n              ConsistentRankingLawsEveryFixedFractionBelowOne.Market n"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "quoted",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Market.quoted",
+          "type": "Finset (Sym2 (Fin n))"
+        },
+        {
+          "binder": "explicit",
+          "name": "price",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Market.price",
+          "type": "Fin n → Fin n → ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "distinct",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Market.distinct",
+          "type": "∀ e ∈ quoted, ¬e.IsDiag"
+        },
+        {
+          "binder": "explicit",
+          "name": "price_pos",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Market.price_pos",
+          "type": "∀ (i j : Fin n), s(i, j) ∈ quoted → 0 < price i j"
+        },
+        {
+          "binder": "explicit",
+          "name": "price_lt_one",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Market.price_lt_one",
+          "type": "∀ (i j : Fin n), s(i, j) ∈ quoted → price i j < 1"
+        },
+        {
+          "binder": "explicit",
+          "name": "price_swap",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Market.price_swap",
+          "type": "∀ (i j : Fin n), s(i, j) ∈ quoted → price j i = 1 - price i j"
+        }
+      ],
+      "kind": "structure",
+      "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.Market",
+      "type": "ℕ → Type"
+    },
+    {
+      "kind": "def",
+      "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.Market.IsDirectedCycle",
+      "type": "{n : ℕ} → ConsistentRankingLawsEveryFixedFractionBelowOne.Market n → ℝ → Prop",
+      "value": "fun {n : ℕ} (M : ConsistentRankingLawsEveryFixedFractionBelowOne.Market n) (η : ℝ) =>\n  M.quoted = Finset.image (fun (i : Fin n) => s(i, (finRotate n) i)) Finset.univ ∧\n    ∀ (i : Fin n), M.price i ((finRotate n) i) = 1 - η",
+      "value_typed": "fun {n : ℕ} (M : ConsistentRankingLawsEveryFixedFractionBelowOne.Market n) (η : ℝ) =>\n  M.quoted = Finset.image (fun (i : Fin n) => s(i, (finRotate n : Fin n → Fin n) i)) Finset.univ ∧\n    ∀ (i : Fin n), M.price i ((finRotate n : Fin n → Fin n) i) = 1 - η"
+    },
+    {
+      "kind": "def",
+      "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.Market.pairs",
+      "type": "{n : ℕ} → ConsistentRankingLawsEveryFixedFractionBelowOne.Market n → Finset (Fin n × Fin n)",
+      "value": "fun {n : ℕ} (M : ConsistentRankingLawsEveryFixedFractionBelowOne.Market n) =>\n  {e : Fin n × Fin n | e.1 < e.2 ∧ s(e.1, e.2) ∈ M.quoted}"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "position",
+              "type": "Fin n → Fin n → ℝ"
+            },
+            {
+              "binder": "explicit",
+              "name": "antisymm",
+              "type": "∀ (i j : Fin n), position j i = -position i j"
+            }
+          ],
+          "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.Portfolio.mk",
+          "type": "{n : ℕ} →\n  (position : Fin n → Fin n → ℝ) →\n    (∀ (i j : Fin n), position j i = -position i j) → ConsistentRankingLawsEveryFixedFractionBelowOne.Portfolio n"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "position",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Portfolio.position",
+          "type": "Fin n → Fin n → ℝ"
+        },
+        {
+          "binder": "explicit",
+          "name": "antisymm",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Portfolio.antisymm",
+          "type": "∀ (i j : Fin n), position j i = -position i j"
+        }
+      ],
+      "kind": "structure",
+      "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.Portfolio",
+      "type": "ℕ → Type"
+    },
+    {
+      "kind": "def",
+      "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.Portfolio.profit",
+      "type": "{n : ℕ} →\n  ConsistentRankingLawsEveryFixedFractionBelowOne.Portfolio n →\n    ConsistentRankingLawsEveryFixedFractionBelowOne.Market n →\n      ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking (Fin n) → ℝ",
+      "value": "fun {n : ℕ} (x : ConsistentRankingLawsEveryFixedFractionBelowOne.Portfolio n)\n    (M : ConsistentRankingLawsEveryFixedFractionBelowOne.Market n)\n    (R : ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking (Fin n)) =>\n  ∑ e ∈ M.pairs, x.position e.1 e.2 * (R.indicator e.1 e.2 - M.price e.1 e.2)"
+    },
+    {
+      "kind": "def",
+      "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.Portfolio.size",
+      "type": "{n : ℕ} →\n  ConsistentRankingLawsEveryFixedFractionBelowOne.Portfolio n →\n    ConsistentRankingLawsEveryFixedFractionBelowOne.Market n → ℝ",
+      "value": "fun {n : ℕ} (x : ConsistentRankingLawsEveryFixedFractionBelowOne.Portfolio n)\n    (M : ConsistentRankingLawsEveryFixedFractionBelowOne.Market n) =>\n  ∑ e ∈ M.pairs, |x.position e.1 e.2|"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "above",
+              "type": "α → α → Prop"
+            },
+            {
+              "binder": "explicit",
+              "name": "isStrictTotalOrder",
+              "type": "IsStrictTotalOrder α above"
+            }
+          ],
+          "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking.mk",
+          "type": "{α : Type u} →\n  (above : α → α → Prop) → IsStrictTotalOrder α above → ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking α"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "above",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking.above",
+          "type": "α → α → Prop"
+        },
+        {
+          "binder": "explicit",
+          "name": "isStrictTotalOrder",
+          "projection": "ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking.isStrictTotalOrder",
+          "type": "IsStrictTotalOrder α above"
+        }
+      ],
+      "kind": "structure",
+      "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking",
+      "type": "Type u → Type u"
+    },
+    {
+      "kind": "def",
+      "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking.indicator",
+      "type": "{α : Type u} → ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking α → α → α → ℝ",
+      "value": "fun {α : Type u} (R : ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking α) (i j : α) =>\n  if R.above i j then 1 else 0"
+    },
+    {
+      "equations": [
+        {
+          "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking.restrict.eq_1",
+          "statement": "∀ {n : ℕ} {A B : Finset (Fin n)} (h : B ⊆ A) (R : ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking ↥A), ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking.restrict h R = { above := fun (i j : ↥B) => R.above ⟨(↑i : Fin n), ⋯⟩ ⟨(↑j : Fin n), ⋯⟩, isStrictTotalOrder := ⋯ }"
+        }
+      ],
+      "kind": "def",
+      "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking.restrict",
+      "type": "{n : ℕ} →\n  {A B : Finset (Fin n)} →\n    B ⊆ A →\n      ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking ↥A →\n        ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking ↥B",
+      "value": "fun {n : ℕ} {A B : Finset (Fin n)} (h : B ⊆ A) (R : ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking ↥A) =>\n  { above := fun (i j : ↥B) => R.above ⟨↑i, ⋯⟩ ⟨↑j, ⋯⟩, isStrictTotalOrder := ⋯ }",
+      "value_typed": "fun {n : ℕ} {A B : Finset (Fin n)} (h : B ⊆ A) (R : ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking ↥A) =>\n  { above := fun (i j : ↥B) => R.above ⟨(↑i : Fin n), ⋯⟩ ⟨(↑j : Fin n), ⋯⟩, isStrictTotalOrder := ⋯ }"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℚ"
+      ],
+      "equations": [
+        {
+          "cast_targets": [
+            "Nat.cast : ℕ → ℚ"
+          ],
+          "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.constants.eq_1",
+          "statement": "∀ (d : ℝ), ConsistentRankingLawsEveryFixedFractionBelowOne.constants d = { s := ⌈8 / (1 - d)⌉₊, K := 64 * ⌈8 / (1 - d)⌉₊, D := 128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8, C := 128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊), B := (64 * ⌈8 / (1 - d)⌉₊).factorial, q := sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}, P := (1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊), L := ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9), T := sInf {m : ℕ | (∃ (e : ℕ), m = 2 ^ e) ∧ ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9 + 2) < m}, h := Nat.log 2 (2 * sInf {m : ℕ | (∃ (e : ℕ), m = 2 ^ e) ∧ ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9 + 2) < m}), b₀ := 5 * ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊) * ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9) + Nat.log 2 (2 * sInf {m : ℕ | (∃ (e : ℕ), m = 2 ^ e) ∧ ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9 + 2) < m})), R := (6 + sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) * (4 * sInf {m : ℕ | (∃ (e : ℕ), m = 2 ^ e) ∧ ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9 + 2) < m} + 2 * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * (1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊) * ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9) * 10 ^ 8) + (64 * ⌈8 / (1 - d)⌉₊).factorial * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}, U := 7 * (Nat.log 2 (2 * sInf {m : ℕ | (∃ (e : ℕ), m = 2 ^ e) ∧ ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9 + 2) < m}) + 2 * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * (1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊) * ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9) * 10 ^ 8), V := 24 * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊) + 1), c := 7 * (Nat.log 2 (2 * sInf {m : ℕ | (∃ (e : ℕ), m = 2 ^ e) ∧ ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9 + 2) < m}) + 2 * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * (1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊) * ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9) * 10 ^ 8) * (24 * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊) + 1)) + 1, H := 24 * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊) + 1) * ((6 + sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) * (4 * sInf {m : ℕ | (∃ (e : ℕ), m = 2 ^ e) ∧ ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9 + 2) < m} + 2 * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * (1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊) * ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9) * 10 ^ 8) + (64 * ⌈8 / (1 - d)⌉₊).factorial * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ 2, Z := 8 * ((6 + sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) * (4 * sInf {m : ℕ | (∃ (e : ℕ), m = 2 ^ e) ∧ ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9 + 2) < m} + 2 * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * (1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊) * ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9) * 10 ^ 8) + (64 * ⌈8 / (1 - d)⌉₊).factorial * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ 2 + 5 * (24 * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊) + 1) * ((6 + sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) * (4 * sInf {m : ℕ | (∃ (e : ℕ), m = 2 ^ e) ∧ ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9 + 2) < m} + 2 * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * (1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊) * ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9) * 10 ^ 8) + (64 * ⌈8 / (1 - d)⌉₊).factorial * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ 2) * (5 * ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊) * ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9) + Nat.log 2 (2 * sInf {m : ℕ | (∃ (e : ℕ), m = 2 ^ e) ∧ ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9 + 2) < m}))), W := 8 * ((6 + sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) * (4 * sInf {m : ℕ | (∃ (e : ℕ), m = 2 ^ e) ∧ ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9 + 2) < m} + 2 * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * (1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊) * ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9) * 10 ^ 8) + (64 * ⌈8 / (1 - d)⌉₊).factorial * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ 2 + 5 * (24 * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊) + 1) * ((6 + sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) * (4 * sInf {m : ℕ | (∃ (e : ℕ), m = 2 ^ e) ∧ ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9 + 2) < m} + 2 * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * (1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊) * ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9) * 10 ^ 8) + (64 * ⌈8 / (1 - d)⌉₊).factorial * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ 2) * (5 * ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊) * ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9) + Nat.log 2 (2 * sInf {m : ℕ | (∃ (e : ℕ), m = 2 ^ e) ∧ ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9 + 2) < m}))) + 2 * (7 * (Nat.log 2 (2 * sInf {m : ℕ | (∃ (e : ℕ), m = 2 ^ e) ∧ ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9 + 2) < m}) + 2 * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * (1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊) * ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9) * 10 ^ 8) * (24 * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊) + 1)) + 1) * (8 * ((6 + sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) * (4 * sInf {m : ℕ | (∃ (e : ℕ), m = 2 ^ e) ∧ ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9 + 2) < m} + 2 * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * (1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊) * ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9) * 10 ^ 8) + (64 * ⌈8 / (1 - d)⌉₊).factorial * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ 2 + 5 * (24 * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊) + 1) * ((6 + sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) * (4 * sInf {m : ℕ | (∃ (e : ℕ), m = 2 ^ e) ∧ ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9 + 2) < m} + 2 * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * (1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊) * ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9) * 10 ^ 8) + (64 * ⌈8 / (1 - d)⌉₊).factorial * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ 2) * (5 * ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊) * ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9) + Nat.log 2 (2 * sInf {m : ℕ | (∃ (e : ℕ), m = 2 ^ e) ∧ ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9 + 2) < m}))) + 1), N₀ := 6 * ⌈(↑(max (max (10 ^ 6) (16 * ((6 + sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) * (4 * sInf {m : ℕ | (∃ (e : ℕ), m = 2 ^ e) ∧ ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9 + 2) < m} + 2 * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * (1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊) * ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9) * 10 ^ 8) + (64 * ⌈8 / (1 - d)⌉₊).factorial * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ 2)) (max ((2 * (7 * (Nat.log 2 (2 * sInf {m : ℕ | (∃ (e : ℕ), m = 2 ^ e) ∧ ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9 + 2) < m}) + 2 * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * (1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊) * ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9) * 10 ^ 8) * (24 * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊) + 1)) + 1) + 1) * ⌈8 / (1 - d)⌉₊) (12 * ⌈8 / (1 - d)⌉₊))) : ℚ) / 6⌉₊, n₀ := 5 * ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊) * ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9) + Nat.log 2 (2 * sInf {m : ℕ | (∃ (e : ℕ), m = 2 ^ e) ∧ ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9 + 2) < m})) * (6 * ⌈(↑(max (max (10 ^ 6) (16 * ((6 + sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) * (4 * sInf {m : ℕ | (∃ (e : ℕ), m = 2 ^ e) ∧ ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9 + 2) < m} + 2 * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * (1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊) * ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9) * 10 ^ 8) + (64 * ⌈8 / (1 - d)⌉₊).factorial * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ 2)) (max ((2 * (7 * (Nat.log 2 (2 * sInf {m : ℕ | (∃ (e : ℕ), m = 2 ^ e) ∧ ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9 + 2) < m}) + 2 * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * (1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊) * ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9) * 10 ^ 8) * (24 * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊) + 1)) + 1) + 1) * ⌈8 / (1 - d)⌉₊) (12 * ⌈8 / (1 - d)⌉₊))) : ℚ) / 6⌉₊) + 2 * (7 * (Nat.log 2 (2 * sInf {m : ℕ | (∃ (e : ℕ), m = 2 ^ e) ∧ ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9 + 2) < m}) + 2 * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * (1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊) * ((1000 * 10 ^ 9 * ⌈8 / (1 - d)⌉₊ * (64 * ⌈8 / (1 - d)⌉₊).factorial * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊)) * sInf {m : ℕ | Nat.Prime m ∧ 64 * ⌈8 / (1 - d)⌉₊ < m}) ^ (100 * ⌈8 / (1 - d)⌉₊)) ^ (2 * 10 ^ 9) * 10 ^ 8) * (24 * (128 * ⌈8 / (1 - d)⌉₊ * 10 ^ 8 * (64 * ⌈8 / (1 - d)⌉₊) + 1)) + 1) + 1 }"
+        }
+      ],
+      "kind": "def",
+      "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.constants",
+      "type": "ℝ → ConsistentRankingLawsEveryFixedFractionBelowOne.Constants",
+      "value": "fun (d : ℝ) =>\n  have a := 10 ^ 9;\n  have invβ := 10 ^ 8;\n  have s := ⌈8 / (1 - d)⌉₊;\n  have K := 64 * s;\n  have D := 128 * s * invβ;\n  have C := D * K;\n  have B := K.factorial;\n  have q := sInf {m : ℕ | Nat.Prime m ∧ K < m};\n  have P := (1000 * a * s * B * C * q) ^ (100 * s);\n  have L := P ^ (2 * a);\n  have T := sInf {m : ℕ | (∃ (e : ℕ), m = 2 ^ e) ∧ P ^ (2 * a + 2) < m};\n  have h := Nat.log 2 (2 * T);\n  have b₀ := 5 * (P * L + h);\n  have R := (6 + q) * (4 * T + 2 * C * P * L * invβ) + B * q;\n  have U := 7 * (h + 2 * C * P * L * invβ);\n  have V := 24 * (C + 1);\n  have c := U * V + 1;\n  have H := V * R ^ 2;\n  have Z := 8 * R ^ 2 + 5 * H * b₀;\n  have W := Z + 2 * c * (Z + 1);\n  have N₀ := 6 * ⌈↑(max (max (10 ^ 6) (16 * R ^ 2)) (max ((2 * c + 1) * s) (12 * s))) / 6⌉₊;\n  have n₀ := b₀ * N₀ + 2 * c + 1;\n  { s := s, K := K, D := D, C := C, B := B, q := q, P := P, L := L, T := T, h := h, b₀ := b₀, R := R, U := U, V := V,\n    c := c, H := H, Z := Z, W := W, N₀ := N₀, n₀ := n₀ }",
+      "value_typed": "fun (d : ℝ) =>\n  have a := 10 ^ 9;\n  have invβ := 10 ^ 8;\n  have s := ⌈8 / (1 - d)⌉₊;\n  have K := 64 * s;\n  have D := 128 * s * invβ;\n  have C := D * K;\n  have B := K.factorial;\n  have q := sInf {m : ℕ | Nat.Prime m ∧ K < m};\n  have P := (1000 * a * s * B * C * q) ^ (100 * s);\n  have L := P ^ (2 * a);\n  have T := sInf {m : ℕ | (∃ (e : ℕ), m = 2 ^ e) ∧ P ^ (2 * a + 2) < m};\n  have h := Nat.log 2 (2 * T);\n  have b₀ := 5 * (P * L + h);\n  have R := (6 + q) * (4 * T + 2 * C * P * L * invβ) + B * q;\n  have U := 7 * (h + 2 * C * P * L * invβ);\n  have V := 24 * (C + 1);\n  have c := U * V + 1;\n  have H := V * R ^ 2;\n  have Z := 8 * R ^ 2 + 5 * H * b₀;\n  have W := Z + 2 * c * (Z + 1);\n  have N₀ := 6 * ⌈(↑(max (max (10 ^ 6) (16 * R ^ 2)) (max ((2 * c + 1) * s) (12 * s))) : ℚ) / 6⌉₊;\n  have n₀ := b₀ * N₀ + 2 * c + 1;\n  { s := s, K := K, D := D, C := C, B := B, q := q, P := P, L := L, T := T, h := h, b₀ := b₀, R := R, U := U, V := V,\n    c := c, H := H, Z := Z, W := W, N₀ := N₀, n₀ := n₀ }"
+    },
+    {
+      "kind": "def",
+      "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.guaranteedProfits",
+      "type": "ℕ → ℕ → Set ℝ",
+      "value": "fun (n k : ℕ) =>\n  {m : ℝ |\n    ∃ (M : ConsistentRankingLawsEveryFixedFractionBelowOne.Market n),\n      Nonempty (ConsistentRankingLawsEveryFixedFractionBelowOne.ConsistentModel k M) ∧\n        ∃ (x : ConsistentRankingLawsEveryFixedFractionBelowOne.Portfolio n),\n          x.size M = 1 ∧ m = ⨅ (R : ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking (Fin n)), x.profit M R}"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.ConsistentModel.mk",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.ConsistentModel.mk.inj",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.ConsistentModel.mk.injEq",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.ConsistentModel.rec",
+      "details": [
+        "ENNReal.toReal"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.GStar",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.constants",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Rat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.constants",
+      "details": [
+        "InfSet.sInf",
+        "Nat.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.directed_cycle_iff",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.directed_cycle_iff",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.exact_values_up_to_six",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.gluing_upper_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.guaranteedProfits",
+      "details": [
+        "iInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.hidden_profit_explicit",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ConsistentRankingLawsEveryFixedFractionBelowOne.limiting_envelope_pos",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.directed_cycle_iff",
+      "statement": "∀ (n : ℕ), 4 ≤ n → ∀ (η : ℝ), 0 < η → η < 1 → ∀ (M : ConsistentRankingLawsEveryFixedFractionBelowOne.Market n), M.IsDirectedCycle η → (Nonempty (ConsistentRankingLawsEveryFixedFractionBelowOne.ConsistentModel (n - 1) M) ↔ 1 / ↑n ≤ η ∧ η ≤ 1 - 1 / ↑n)",
+      "statement_sha256": "c276ebea933f1f2a474b24249940fd3d7c91a84c0f8469661af1fee58f895d50",
+      "statement_typed": "∀ (n : ℕ), 4 ≤ n → ∀ (η : ℝ), 0 < η → η < 1 → ∀ (M : ConsistentRankingLawsEveryFixedFractionBelowOne.Market n), M.IsDirectedCycle η → (Nonempty (ConsistentRankingLawsEveryFixedFractionBelowOne.ConsistentModel (n - 1) M) ↔ 1 / (↑n : ℝ) ≤ η ∧ η ≤ 1 - 1 / (↑n : ℝ))"
+    },
+    {
+      "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.directed_triangle_admissible",
+      "statement": "∀ (η : ℝ), 0 < η → η < 1 → ∀ (M : ConsistentRankingLawsEveryFixedFractionBelowOne.Market 3), M.IsDirectedCycle η → Nonempty (ConsistentRankingLawsEveryFixedFractionBelowOne.ConsistentModel 2 M)",
+      "statement_sha256": "94228030be0538ea3a97e1f570a30d3262644b899c86255e815075e1763daa24"
+    },
+    {
+      "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.exact_values_up_to_six",
+      "statement": "∀ (n k : ℕ), 2 ≤ k → k ≤ n → n ≤ 6 → IsLUB (ConsistentRankingLawsEveryFixedFractionBelowOne.guaranteedProfits n k) (if k = 2 ∧ 3 ≤ n then 1 / 3 else if n = 6 ∧ k = 3 then 1 / 18 else 0) ∧ ConsistentRankingLawsEveryFixedFractionBelowOne.GStar n k = if k = 2 ∧ 3 ≤ n then 1 / 3 else if n = 6 ∧ k = 3 then 1 / 18 else 0",
+      "statement_sha256": "d5425f02445b22e904da6240ad449609b5210ef52c6bc0aa547d18cc7ba65a99"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.gluing_upper_bound",
+      "statement": "∀ (n k : ℕ), 2 ≤ n → 1 ≤ k → k ≤ n → ConsistentRankingLawsEveryFixedFractionBelowOne.GStar n k ≤ (↑n - ↑k + 1) * (↑n - ↑k) / (↑n * (↑n - 1))",
+      "statement_sha256": "6d4116e95d46079080621e95b33159c684d2905b20b9c06f379aae99bb44bcce",
+      "statement_typed": "∀ (n k : ℕ), 2 ≤ n → 1 ≤ k → k ≤ n → ConsistentRankingLawsEveryFixedFractionBelowOne.GStar n k ≤ ((↑n : ℝ) - (↑k : ℝ) + 1) * ((↑n : ℝ) - (↑k : ℝ)) / ((↑n : ℝ) * ((↑n : ℝ) - 1))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.hidden_profit_explicit",
+      "statement": "∀ (d : ℝ), 0 < d → d < 1 → 0 < (ConsistentRankingLawsEveryFixedFractionBelowOne.constants d).W ∧ ∀ (n : ℕ), (ConsistentRankingLawsEveryFixedFractionBelowOne.constants d).n₀ ≤ n → (∃ (M : ConsistentRankingLawsEveryFixedFractionBelowOne.Market n), Nonempty (ConsistentRankingLawsEveryFixedFractionBelowOne.ConsistentModel ⌊d * ↑n⌋₊ M) ∧ ∃ (x : ConsistentRankingLawsEveryFixedFractionBelowOne.Portfolio n), x.size M = 1 ∧ ∀ (R : ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking (Fin n)), 1 / (2 * ↑(ConsistentRankingLawsEveryFixedFractionBelowOne.constants d).W) ≤ x.profit M R) ∧ 1 / (2 * ↑(ConsistentRankingLawsEveryFixedFractionBelowOne.constants d).W) ≤ ConsistentRankingLawsEveryFixedFractionBelowOne.GStar n ⌊d * ↑n⌋₊",
+      "statement_sha256": "07f291f009d4db705135ed0928c772da5cd8502e78aa75f2a08613060a3ef932",
+      "statement_typed": "∀ (d : ℝ), 0 < d → d < 1 → 0 < (ConsistentRankingLawsEveryFixedFractionBelowOne.constants d).W ∧ ∀ (n : ℕ), (ConsistentRankingLawsEveryFixedFractionBelowOne.constants d).n₀ ≤ n → (∃ (M : ConsistentRankingLawsEveryFixedFractionBelowOne.Market n), Nonempty (ConsistentRankingLawsEveryFixedFractionBelowOne.ConsistentModel ⌊d * (↑n : ℝ)⌋₊ M) ∧ ∃ (x : ConsistentRankingLawsEveryFixedFractionBelowOne.Portfolio n), x.size M = 1 ∧ ∀ (R : ConsistentRankingLawsEveryFixedFractionBelowOne.Ranking (Fin n)), 1 / (2 * (↑(ConsistentRankingLawsEveryFixedFractionBelowOne.constants d).W : ℝ)) ≤ x.profit M R) ∧ 1 / (2 * (↑(ConsistentRankingLawsEveryFixedFractionBelowOne.constants d).W : ℝ)) ≤ ConsistentRankingLawsEveryFixedFractionBelowOne.GStar n ⌊d * (↑n : ℝ)⌋₊"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.hidden_profit_pos",
+      "statement": "∀ (d : ℝ), 0 < d → d < 1 → ∃ (c : ℝ), 0 < c ∧ ∃ (n0 : ℕ), ∀ n ≥ n0, c ≤ ConsistentRankingLawsEveryFixedFractionBelowOne.GStar n ⌊d * ↑n⌋₊",
+      "statement_sha256": "2bb3b21615c2e2250112a3c3f43cf69655e0ad19b8f9b163b45335d9d9c1ca83",
+      "statement_typed": "∀ (d : ℝ), 0 < d → d < 1 → ∃ (c : ℝ), 0 < c ∧ ∃ (n0 : ℕ), ∀ n ≥ n0, c ≤ ConsistentRankingLawsEveryFixedFractionBelowOne.GStar n ⌊d * (↑n : ℝ)⌋₊"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.limiting_envelope_pos",
+      "statement": "∀ (d : ℝ), 0 < d → d < 1 → 0 < 1 / (2 * ↑(ConsistentRankingLawsEveryFixedFractionBelowOne.constants d).W) ∧ 1 / (2 * ↑(ConsistentRankingLawsEveryFixedFractionBelowOne.constants d).W) ≤ Filter.liminf (fun (n : ℕ) => ConsistentRankingLawsEveryFixedFractionBelowOne.GStar n ⌊d * ↑n⌋₊) Filter.atTop ∧ Filter.liminf (fun (n : ℕ) => ConsistentRankingLawsEveryFixedFractionBelowOne.GStar n ⌊d * ↑n⌋₊) Filter.atTop ≤ ConsistentRankingLawsEveryFixedFractionBelowOne.HStar d",
+      "statement_sha256": "a869fac6b3c6defb2fa2fffd968e9916a4f121309c807ba2c902a44412abe2ef",
+      "statement_typed": "∀ (d : ℝ), 0 < d → d < 1 → 0 < 1 / (2 * (↑(ConsistentRankingLawsEveryFixedFractionBelowOne.constants d).W : ℝ)) ∧ 1 / (2 * (↑(ConsistentRankingLawsEveryFixedFractionBelowOne.constants d).W : ℝ)) ≤ Filter.liminf (fun (n : ℕ) => ConsistentRankingLawsEveryFixedFractionBelowOne.GStar n ⌊d * (↑n : ℝ)⌋₊) Filter.atTop ∧ Filter.liminf (fun (n : ℕ) => ConsistentRankingLawsEveryFixedFractionBelowOne.GStar n ⌊d * (↑n : ℝ)⌋₊) Filter.atTop ≤ ConsistentRankingLawsEveryFixedFractionBelowOne.HStar d"
+    },
+    {
+      "name": "ConsistentRankingLawsEveryFixedFractionBelowOne.no_threshold_below_one",
+      "statement": "¬∃ d₀ < 1, ∀ (d : ℝ), 0 < d → d₀ < d → d < 1 → ConsistentRankingLawsEveryFixedFractionBelowOne.HStar d = 0",
+      "statement_sha256": "328fc8dda0a6e22bd93dfa1557b6f93509a5e0b3585cbd2dd2e1dff33be32309"
+    }
+  ]
+}
