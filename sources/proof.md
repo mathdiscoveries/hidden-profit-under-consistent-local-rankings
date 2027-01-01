@@ -255,7 +255,7 @@ For comparison, put a common forward price \(1-\eta\) on a directed cycle of len
 
 ## Exact linear programs through six names
 
-This section is independent of the asymptotic proof. The ray counts and mixture witnesses below come from an external program, `verify.py`, which uses exact rational arithmetic. The program, including its `rays` procedure and `certs` dictionary, is outside this package.
+This section is independent of the asymptotic proof. The ray counts and mixture witnesses below come from an external program, `verify.py`, which uses exact rational arithmetic. The program, including its `rays` procedure and `certs` dictionary, is not part of the Lean proof. The public repository of this package has it as `paper/data/verify.py`, where `ordering_cones` checks the finite cones for three to six names and `triangle_lp` checks the linear-program certificates for six names at level three.
 
 The [Lean certificate checks](lean-proof.md#exact-values-through-six-names) establish the profit bounds independently. For example, `certSixLarge_leads` checks the directions needed for the supporting inequalities without counting all extreme rays. For the four six-name representatives at level three, `mixturesSix_check` checks the common error bound \(1/18\). The tighter bounds of \(0\) and \(1/22\) for three of the representatives come from the external computation.
 

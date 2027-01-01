@@ -33,8 +33,6 @@ Written with the external script (the literature-search skill).
 
 ## Candidates
 
-The passages below record the original search. The full texts supersede the initial readings of [C1](../README.md#comparison-c1) and [C3](../README.md#comparison-c3).
-
 | id | engine | source | title | verdict | passage |
 |---|---|---|---|---|---|
 | C1 | zbmath | doi:10.1145/1536414.1536455 | Integrality gaps for Sherali-Adams relaxations (Charikar, Makarychev, Makarychev, STOC 2009) | relative | we construct 2-eps gap examples for Maximum Acyclic Subgraph that rules out any family of linear constraints with support at most n^delta |
@@ -70,14 +68,8 @@ The passages below record the original search. The full texts supersede the init
 - Search lead (uncertain): a Frechet class or quantum contextuality version (local consistency with global inconsistency) and local-versus-global metric embedding results on n(1-epsilon) points are analogues, not translations.
 
 ## Comparisons
-
-> **Original C1 comparison superseded.** The sublinear example already gives an additive margin. See the [corrected comparison for C1](../README.md#comparison-c1).
-
-- Charikar-Makarychev-Makarychev (STOC 2009): closest in field A. Gives local distributions consistent on sets of size n^delta for a MAS gap instance. Gap: n^delta is o(n), so it does not reach floor(dn) for a fixed d. For 0 < ε < 1/4, with total arc weight one, shorting the forward bets gives a supremal additive margin of at least 1/2 − 2ε per unit of absolute stake at their sublinear level. This level does not imply the fixed-fraction result.
+- Charikar-Makarychev-Makarychev (STOC 2009): closest in field A. Gives local distributions consistent on sets of size n^delta for a MAS gap instance. Gap: n^delta is o(n), so it does not reach floor(dn) for a fixed d. Their gap is a multiplicative approximation ratio, whereas the claim needs an additive profit bound per unit l1 size. Not implied.
 - Digraph ordering (arXiv:1507.00662): n^{Omega(1/log log k)} rounds, weaker still. Not implied.
-
-> **C3 comparison superseded.** Dantchev and coauthors gave the ordinary construction. Fleming and coauthors proved the Σ₂ result. See the [corrected comparison for C3](../README.md#comparison-c3).
-
 - Fleming et al. (arXiv:2602.16810, CCC 2026): linear SA rank for refuting the unsatisfiable Linear Ordering Principle. This is a proof-complexity statement about a contradictory CNF on n elements with no prices. It gives no positive guaranteed profit on a satisfiable market, and it gives no result for every d<1. Relative only.
 - Permutation-betting papers (EC 2007; Agrawal et al.): pair betting and arbitrage detection are NP-hard. These papers have no k-consistent model notion and no fixed-fraction result.
 - Linear ordering polytope facet literature (fence and Mobius ladder families) is the field B setting, with no level-dn consistency statement found.

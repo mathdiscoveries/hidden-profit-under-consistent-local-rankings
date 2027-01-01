@@ -32,7 +32,7 @@ sources:
     location: "https://mathdiscoveries.org/results/hidden-profit-under-consistent-local-rankings"
     relationship: adapts
     author_endorsement: participated
-    note: "Unpublished partial study of the same market. This paper gives its own proofs. gluing_upper_bound extends the common set argument to k = 1. directed_cycle_iff and directed_triangle_admissible cover the cycle at level n minus one. exact_values_up_to_six includes the values through five names and sharpens the six-name fence lower bound to equality at level three."
+    note: "Unpublished manuscript, a partial study of the same market. The page given as its location is that of the present package, not of the manuscript. This paper gives its own proofs. gluing_upper_bound extends the common set argument to k = 1. directed_cycle_iff and directed_triangle_admissible cover the cycle at level n minus one. exact_values_up_to_six includes the values through five names and sharpens the six-name fence lower bound to equality at level three."
   - title: "Consistent local ranking models cap hidden sure profit at (1−d)²/2 by coupling through a frozen core"
     authors:
       - "Tyler B. Hughes"
@@ -61,7 +61,7 @@ sources:
     location: "STOC 2009, 283-292, https://doi.org/10.1145/1536414.1536455"
     relationship: background
     author_endorsement: n/a
-    note: "This explains the correction to the C1 comparison in the search log (sources/litsearch.md). For each 0 < ε < 1/4, Theorem 7.1 gives Maximum Acyclic Subgraph examples of infinitely many sizes n. The arc weights sum to one. For some fixed 0 < γ < 1, consistent local orders through size n^γ have expected forward weight at least 1 − ε. Every global order has forward weight at most 1/2 + ε. Short the forward bets in proportion to their weights and cancel opposite positions. The stake is at most one. Mixing in arbitrarily little uniform noise makes prices strictly interior, so the supremal additive margin per unit of absolute stake is at least 1/2 − 2ε. This sublinear level leaves the fixed-fraction question open. We checked the statement and construction in the full text."
+    note: "This corrects the C1 comparison in the search log (sources/litsearch.md). For each 0 < ε < 1/4, Theorem 7.1 gives Maximum Acyclic Subgraph examples of infinitely many sizes n. The arc weights sum to one. For some fixed 0 < γ < 1, consistent local orders through size n^γ have expected forward weight at least 1 − ε. Every global order has forward weight at most 1/2 + ε. Short the forward bets in proportion to their weights and cancel opposite positions. The stake is at most one. Mixing in arbitrarily little uniform noise makes prices strictly interior, so the supremal additive margin per unit of absolute stake is at least 1/2 − 2ε. This sublinear level leaves the fixed-fraction question open. The work is cited for comparison only: no theorem of this package states Theorem 7.1 or this margin, and no proof here uses them. We checked the statement and construction in the full text."
   - title: "On the Approximability of Digraph Ordering"
     authors:
       - "Sreyash Kenkre"
