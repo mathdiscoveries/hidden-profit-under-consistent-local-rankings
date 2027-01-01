@@ -3,6 +3,14 @@
   "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
+      "path": ".zenodo.json",
+      "source_sha256": "11991fcde1eb5480cc1809ae4ab727b9e768f224f77b28d3f0c89a487637b32b",
+      "source_lines": 91,
+      "reader_sha256": "7347a6cc9f461a6788ec5117b93ac6eebba4025f490804108b85d4050ac3f4d7",
+      "reader_lines": 101,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "CITATION.cff",
       "source_sha256": "c324177410131c14bd8c2cfd6f91268323bea9e1bcbbd73003b21d8c24e04de6",
       "source_lines": 10,
@@ -137,7 +145,7 @@
     },
     {
       "path": "ConsistentRankingLawsEveryFixedFractionBelowOne/receipt.json",
-      "source_sha256": "651d200dc3c4828e742a73d2e6902b2ccff55fe134088f643f0242c3469fa4a5",
+      "source_sha256": "a12b92a22151bf9f1a918378057c7c6a0c1e37192ac30a72b7b439628f6bb9c5",
       "source_lines": 5084,
       "reader_sha256": "8d6f3dbb1328bd5f8a1a057d5ac53f395ccaf1a5662d44812936a9207b0fb4dc",
       "reader_lines": 4717,
@@ -165,14 +173,6 @@
       "source_lines": 86,
       "reader_sha256": "61ab4e7a04eeeecde89c524fe0f5075aeff633f5be05b14fef345dc96b938daa",
       "reader_lines": 88,
-      "summary": "standalone reader metadata export"
-    },
-    {
-      "path": "sources/proof.md",
-      "source_sha256": "932ceeb90cf117471603afb71a42d4237222c5e0111ca2993532254d029fbccb",
-      "source_lines": 327,
-      "reader_sha256": "f5092a7ec856397ad11a5987773f13e7eadac10fc5e35adf548d40e07503dc51",
-      "reader_lines": 329,
       "summary": "standalone reader metadata export"
     }
   ]

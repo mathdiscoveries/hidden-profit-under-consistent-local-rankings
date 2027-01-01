@@ -1,7 +1,5 @@
 # Proof of the fixed-fraction theorem
 
-> This package omits the external script described here.
-
 Use the constants of the statement. The construction starts with inconsistent modular equations. A signed law solves each equation locally and gives nonnegative expectations to squares of functions of low degree. We encode its variables by integer sums of bits. Even after a large fraction of the bits are exposed, the unobserved bits make each conditional point probability close to a sum of such squares. A single correction to the signed law makes all required marginals positive. The final step turns a quadratic cost on bits into a linear cost on comparisons.
 
 Throughout, \(N\ge N_0\) is a multiple of six. Write
@@ -85,7 +83,7 @@ We use a nonnegative integer matrix \(A\) of size \(M\times J\), with column sum
 
 For existence, draw independent columns, each the sum of \(D\) independent terms \(k\,\mathbf e_i\), with \(i\) uniform on \([M]\) and \(k\) uniform on \([K]\), independently. Let \(m=\lceil32BC/u\rceil\). On the grid of mesh \(1/m\), consider a vector \(v\) with at least \(\beta M/2\) coordinates satisfying \(\|Bv_i\|_{\mathbb T}>u/2\). The chance a column misses all these indices is at most \(\exp(-D\beta/2)\le\epsilon/64\). Otherwise condition on the indices and all coefficients except that of the first hit. Its \(K\) possible contributions are pairwise separated by more than \(u/(2B)\) on the circle. Indeed each positive difference of multipliers divides \(B\), and a distance at most \(u/(2B)\) would imply \(\|Bv_i\|_{\mathbb T}\le u/2\). Thus at most four choices put the column sum at distance at most \(u/B\) from zero. The probability is at most \(\epsilon/64+4/K<\epsilon/8\), including misses.
 
-With positive probability, at every such grid vector fewer than \(\epsilon J/2\) columns have distance at most \(u/B\). For \(J\) independent indicators with success probabilities at most \(p\) and \(t\ge0\), the probability that their sum is at least \((p+t)J\) is at most \(\exp(-2t^2J)\). The log moment generating function of a centered indicator has second derivative at most \(1/4\) (a tilted Bernoulli variance), so it is at most the squared argument divided by eight. Apply the exponential Markov inequality with argument \(4t\). Here the union bound is at most \(m^M\exp(-\epsilon^2 J/4)<1\), since
+With positive probability, at every such grid vector fewer than \(\epsilon J/2\) columns have distance at most \(u/B\). For \(J\) independent indicators with success probabilities at most \(p\) and \(t\ge0\), the probability that their sum is at least \((p+t)J\) is at most \(\exp(-2t^2J)\). The log moment generating function of a centered indicator has second derivative at most \(1/4\) (a tilted Bernoulli variance), so it is at most the squared argument divided by eight. Applying the exponential Markov inequality with argument \(4t\ge0\) to the centered sum (which is at least \(tJ\) whenever the sum is at least \((p+t)J\)) gives the bound. Here \(p=\epsilon/8\) and \(t=3\epsilon/8\ge0\), so \(2t^2\ge\epsilon^2/4\), and the union bound is at most \(m^M\exp(-\epsilon^2 J/4)<1\), since
 \(\log m\le(a+1)\log P\le(a+1)\sqrt P<P/(4s^2)\).
 Rounding each coordinate to the grid changes a column phase by at most \(C/m\) and a \(B\)-multiple by at most \(B/m\). Consequently for the drawn matrix the conclusion of (5) holds even with \(\beta M/2\) in the premise.
 
@@ -257,7 +255,7 @@ For comparison, put a common forward price \(1-\eta\) on a directed cycle of len
 
 ## Exact linear programs through six names
 
-This section is independent of the asymptotic proof. The ray counts and mixture witnesses below come from an external program, the external script, which uses exact rational arithmetic. The program, including its `rays` procedure and `certs` dictionary, is outside this package.
+This section is independent of the asymptotic proof. The ray counts and mixture witnesses below come from an external program, `verify.py`, which uses exact rational arithmetic. The program, including its `rays` procedure and `certs` dictionary, is outside this package.
 
 The [Lean certificate checks](lean-proof.md#exact-values-through-six-names) establish the profit bounds independently. For example, `certSixLarge_leads` checks the directions needed for the supporting inequalities without counting all extreme rays. For the four six-name representatives at level three, `mixturesSix_check` checks the common error bound \(1/18\). The tighter bounds of \(0\) and \(1/22\) for three of the representatives come from the external computation.
 
